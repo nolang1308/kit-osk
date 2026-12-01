@@ -1,0 +1,93 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+// 치수는 iPad Pro 12.9 (1024x1366) 기준. 작은 iPad 에서는 미리보기가 남는 높이에 맞춰 줄어든다
+.select-page {
+  @include page-fit;
+  padding-top: calc(#{$safe-top} + clamp(20px, 2.64dvh, 36px));
+  padding-bottom: calc(#{$safe-bottom} + clamp(16px, 1.91dvh, 26px));
+  gap: clamp(14px, 1.62dvh, 22px);
+
+  // 남는 높이를 채우고, 너비는 프레임 비율이 결정 (큰 화면에서는 860px 높이까지)
+  &__preview {
+    @include fit-preview(860px);
+  }
+
+  &__bottom {
+    width: 100%;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.32dvh, 18px);
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  &__strip {
+    display: flex;
+    gap: 13px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 (-$page-padding);
+    padding: 0 $page-padding;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__thumb {
+    @include reset-button;
+    position: relative;
+    flex: 0 0 auto;
+    // 높이는 화면 높이에 비례, 너비는 촬영 비율(인라인 aspect-ratio)이 결정
+    height: clamp(150px, 18.31dvh, 250px);
+    width: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    background: $color-gray-200;
+    scroll-snap-align: start;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: outline-color 0.15s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--selected {
+      outline-color: $color-black;
+    }
+  }
+
+  &__decor {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    max-width: none;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $color-black;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,93 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.qr-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+
+  &__title {
+    margin: 0;
+    font-family: $font-hand;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.15;
+    color: $color-black;
+  }
+
+  &__code {
+    width: 420px;
+    height: 420px;
+    padding: 18px;
+    border-radius: 24px;
+    background: $color-white;
+    box-shadow: 0 0 0 3px $color-black;
+
+    img {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: $color-gray-700;
+  }
+
+  &__spinner {
+    width: 64px;
+    height: 64px;
+    margin: 30px 0;
+    border-radius: 50%;
+    border: 6px solid $color-gray-200;
+    border-top-color: $color-black;
+    animation: qr-spin 0.9s linear infinite;
+  }
+
+  // 닫기: 눌러야 첫 화면으로 돌아가므로 큰 버튼으로 또렷하게
+  &__close.primary-button {
+    margin-top: 10px;
+    background: $color-gray-100;
+    border: 2px solid $color-black;
+    color: $color-black;
+  }
+
+  // 닫은 뒤 남은 초. 숫자가 바뀔 때마다 톡 튀어나온다
+  &__count {
+    width: 160px;
+    height: 160px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: $color-black;
+    color: $color-white;
+    font-family: $font-hand;
+    font-size: 96px;
+    line-height: 1;
+    animation: qr-count-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes qr-count-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes qr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

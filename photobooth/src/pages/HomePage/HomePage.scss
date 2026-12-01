@@ -1,0 +1,57 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+// 치수는 iPad Pro 12.9 (1024x1366) 기준. 작은 iPad 에서는 화면 높이에 비례해 줄어들고
+// 카드가 남는 높이를 채운다 (세로 스크롤 없음)
+.home-page {
+  @include page-fit;
+  padding-top: calc(#{$safe-top} + clamp(48px, 7.62dvh, 104px));
+
+  &__title {
+    margin: 0 0 clamp(14px, 2.06dvh, 28px);
+    display: flex;
+    justify-content: center;
+    flex: none;
+  }
+
+  &__title-img {
+    width: clamp(320px, 45vw, 460px);
+    max-width: 100%;
+    height: auto;
+  }
+
+  // 남는 높이를 채우는 무대 (cqh/cqw 기준)
+  &__stage {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // 카드(2:3)는 무대 높이를 채우되 폭을 넘지 않고, 큰 화면에서는 540px 폭(810px 높이)까지
+  &__sample-card {
+    position: relative; // 말풍선 레이어 기준
+    height: min(100cqh, 150cqw, 810px);
+    aspect-ratio: 2 / 3;
+    width: auto;
+    border-radius: 0;
+    background: $color-gray-50;
+  }
+
+  &__probe {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__action {
+    width: 100%;
+    flex: none;
+    padding-top: clamp(14px, 1.76dvh, 24px);
+  }
+}

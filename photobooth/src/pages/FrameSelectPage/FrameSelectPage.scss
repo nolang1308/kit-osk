@@ -1,0 +1,116 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.frame-page {
+  @include page;
+  height: 100dvh;
+  min-height: auto;
+  padding-top: calc(#{$safe-top} + 96px);
+  overflow: hidden;
+
+  &__title {
+    margin: 0 0 22px;
+    font-family: $font-hand;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.1;
+    text-align: center;
+    color: $color-black;
+  }
+
+  &__preview {
+    width: 300px;
+    max-width: 50%;
+    flex: none;
+  }
+
+  &__caption {
+    margin: 14px 0 20px;
+    font-size: 16px;
+    color: $color-gray-500;
+  }
+
+  &__chips {
+    width: 758px;
+    max-width: 100%;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex: none;
+  }
+
+  &__chip {
+    @include reset-button;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    background: $color-gray-100;
+    color: $color-black;
+
+    &--active {
+      background: $color-black;
+      color: #fff;
+    }
+  }
+
+  &__grid {
+    width: 758px;
+    max-width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: max-content;
+    gap: 16px 12px;
+    padding: 4px 0 12px;
+    align-content: start;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__item {
+    @include reset-button;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__swatch {
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1.5px $color-gray-300;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  &__name {
+    font-size: 14px;
+    color: $color-gray-700;
+  }
+
+  &__item--active {
+    .frame-page__swatch {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px $color-black;
+      transform: scale(1.04);
+    }
+
+    .frame-page__name {
+      color: $color-black;
+      font-weight: 700;
+    }
+  }
+
+  &__action {
+    width: 758px;
+    max-width: 100%;
+    padding-top: 16px;
+    flex: none;
+  }
+}

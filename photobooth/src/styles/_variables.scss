@@ -1,0 +1,27 @@
+// 색상
+$color-black: #111111;
+$color-white: #ffffff;
+$color-bg: #ffffff;
+$color-gray-50: #f6f6f6;
+$color-gray-100: #f1f1f1;
+$color-gray-200: #e6e6e6;
+$color-gray-300: #d5d5d5;
+$color-gray-500: #8e8e8e;
+$color-gray-700: #4a4a4a;
+$color-pink: #ff4f78;
+
+// 타이포
+$font-main: "Ongleaf Konkon", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+$font-body: $font-main;
+$font-hand: $font-main;
+
+// 레이아웃 (iPad 1024x1366 CSS px 기준)
+$page-padding: 20px;
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 24px;
+$button-height: 52px;
+
+// 여백 안전영역
+$safe-top: env(safe-area-inset-top, 0px);
+$safe-bottom: env(safe-area-inset-bottom, 0px);

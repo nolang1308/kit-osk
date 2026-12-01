@@ -1,0 +1,103 @@
+@use "../../styles/variables" as *;
+
+$backdrop-in: 0.42s;
+$panel-in: 0.5s;
+$panel-delay: 0.22s;
+$out: 0.32s;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.32);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: modal-backdrop-in $backdrop-in ease-out both;
+  }
+
+  &__panel {
+    position: relative;
+    width: 640px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 48px 44px 40px;
+    border-radius: 24px;
+    background: $color-white;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    animation: modal-panel-in $panel-in cubic-bezier(0.22, 1, 0.36, 1) $panel-delay both;
+  }
+
+  // 닫힐 때: 패널이 먼저 흐려지며 사라지고, 배경 블러가 풀린다
+  &--closing {
+    pointer-events: none;
+
+    .modal__backdrop {
+      animation: modal-backdrop-out $out ease-in 0.06s both;
+    }
+
+    .modal__panel {
+      animation: modal-panel-out $out ease-in both;
+    }
+  }
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+
+@keyframes modal-backdrop-out {
+  from {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  to {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-panel-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(16px) scale(0.97);
+  }
+}

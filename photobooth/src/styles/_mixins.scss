@@ -1,0 +1,57 @@
+@use "variables" as *;
+
+@mixin page {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding: calc(#{$safe-top} + 20px) $page-padding calc(#{$safe-bottom} + 24px);
+  background: $color-bg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+// 화면 높이에 딱 맞추는 페이지 (세로 스크롤 없음). 미리보기가 남는 높이를 채운다
+@mixin page-fit {
+  @include page;
+  height: 100dvh;
+  min-height: auto;
+  overflow: hidden;
+}
+
+// 남는 높이를 다 쓰는 미리보기 영역. 안의 .four-cut 은 높이를 채우되 폭을 넘지 않고,
+// $max 를 넘지 않는다 (큰 화면에서는 기존 고정 높이와 같아진다)
+@mixin fit-preview($max) {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .four-cut {
+    width: auto;
+    height: min(100cqh, calc(100cqw / var(--ratio, 0.6667)), #{$max});
+  }
+}
+
+@mixin center-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin reset-button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

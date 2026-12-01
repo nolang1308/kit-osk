@@ -1,0 +1,213 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+// 치수는 iPad Pro 12.9 (1024x1366) 기준. 작은 iPad 에서는 미리보기가 남는 높이에 맞춰 줄어들고
+// 시트의 여백·스와치도 화면 높이에 비례해 조금 줄어든다
+.style-page {
+  @include page-fit;
+  padding-top: calc(#{$safe-top} + clamp(20px, 2.64dvh, 36px));
+  padding-bottom: calc(#{$safe-bottom} + 16px);
+  gap: 0;
+
+  // ── 상단 문구 ──
+  &__head {
+    flex: none;
+    text-align: center;
+    margin-bottom: clamp(10px, 1.32dvh, 18px);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-hand;
+    font-weight: 400;
+    font-size: clamp(34px, 3.37dvh, 46px);
+    line-height: 1.1;
+    color: $color-black;
+  }
+
+  &__subtitle {
+    margin: 8px 0 0;
+    font-size: 17px;
+    color: $color-gray-500;
+  }
+
+  // ── 미리보기: 남는 높이를 채우고, 너비는 프레임 비율이 결정 (큰 화면에서는 600px 까지) ──
+  &__preview {
+    @include fit-preview(600px);
+
+    .four-cut {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    }
+  }
+
+  // ── 배경 / 필터 시트 ──
+  $sheet-side: 20px;
+
+  &__sheet {
+    width: 100%;
+    flex: none;
+    margin-top: clamp(12px, 1.62dvh, 22px);
+    padding: clamp(12px, 1.18dvh, 16px) $sheet-side;
+    border-radius: 26px;
+    background: $color-gray-50;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.32dvh, 18px);
+  }
+
+  &__segment {
+    align-self: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    border-radius: 999px;
+    background: $color-gray-200;
+  }
+
+  &__seg {
+    @include reset-button;
+    width: 190px;
+    height: clamp(44px, 3.81dvh, 52px);
+    border-radius: 999px;
+    font-size: clamp(17px, 1.47dvh, 20px);
+    font-weight: 700;
+    color: $color-gray-700;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &--active {
+      background: $color-black;
+      color: $color-white;
+    }
+  }
+
+  // ── 배경 / 필터 패널: 같은 그리드 칸에 겹쳐 놓아 시트 높이 = 더 큰 패널 높이 ──
+  &__panels {
+    display: grid;
+    align-items: center;
+  }
+
+  &__panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+
+    &--hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  // ── 배경: 종류별 묶음. 항상 세로 3줄이고, 묶음이 늘어 폭을 넘치면 가로로 스크롤 ──
+  // 스크롤 영역을 시트 좌우 패딩까지 넓혀서, 선택돼 커진 스와치가 가장자리에서 잘리지 않게 한다
+  &__groups-scroll {
+    width: calc(100% + #{$sheet-side * 2});
+    margin: 0 (-$sheet-side);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // 폭이 남으면 가운데, 넘치면 왼쪽부터 시작해 스크롤
+  &__groups {
+    width: max-content;
+    margin: 0 auto;
+    padding: 6px $sheet-side;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  &__group {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 14px;
+    border-left: 1.5px solid $color-gray-200;
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  &__group-label {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-gray-500;
+  }
+
+  &__group-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    gap: clamp(10px, 1.03dvh, 14px) 6px;
+  }
+
+  // ── 필터: 한 줄 ──
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 14px 6px;
+    padding: 4px 0;
+  }
+
+  &__option {
+    @include reset-button;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__swatch {
+    width: clamp(50px, 4.84dvh, 66px);
+    height: clamp(50px, 4.84dvh, 66px);
+    border-radius: clamp(14px, 1.32dvh, 18px);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1.5px $color-gray-300;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__option-name {
+    font-size: 13px;
+    color: $color-gray-700;
+    white-space: nowrap;
+  }
+
+  &__option--active {
+    .style-page__swatch {
+      box-shadow: 0 0 0 2px $color-white, 0 0 0 4px $color-black;
+      transform: scale(1.04);
+    }
+
+    .style-page__option-name {
+      color: $color-black;
+      font-weight: 700;
+    }
+  }
+
+  // ── 하단 버튼 ──
+  &__actions {
+    width: 100%;
+    flex: none;
+    margin-top: auto;
+    padding-top: clamp(12px, 1.62dvh, 22px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// 키오스크에서 올린 완성본. 누구나 볼 수 있고(QR 링크), 앱에서 이미지 파일만 새로 올릴 수 있다.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /photos/{fileName} {
+      allow read: if true;
+      allow create: if request.resource.size < 8 * 1024 * 1024
+                    && request.resource.contentType.matches('image/.*');
+      allow update, delete: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

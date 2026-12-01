@@ -1,0 +1,57 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.layout-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 28px;
+    font-family: $font-hand;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.15;
+    color: $color-black;
+  }
+
+  &__preview {
+    display: flex;
+    justify-content: center;
+
+    .four-cut {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    }
+  }
+
+  &__name {
+    margin: 22px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: $color-black;
+  }
+
+  &__paper {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: $color-gray-500;
+  }
+
+  &__actions {
+    width: 100%;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__back {
+    @include reset-button;
+    height: 48px;
+    padding: 0 20px;
+    font-size: 17px;
+    color: $color-gray-500;
+  }
+}

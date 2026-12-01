@@ -1,0 +1,58 @@
+@use "../../styles/variables" as *;
+
+// 프레임 위를 덮는 레이어. overflow 를 막지 않아 말풍선이 프레임 밖으로 나온다.
+.face-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  container-type: inline-size;
+}
+
+.face-bubble {
+  position: absolute;
+  margin-top: -0.7em;
+  padding: 0.5em 0.85em;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid $color-black;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+  font-family: $font-hand;
+  font-size: clamp(22px, 5.5cqw, 36px);
+  font-weight: 700;
+  line-height: 1;
+  color: $color-black;
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+  animation: bubble-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: left 0.18s ease-out, top 0.18s ease-out;
+
+  // 꼬리
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.42em;
+    width: 0.7em;
+    height: 0.7em;
+    background: #fff;
+    border-right: 3px solid $color-black;
+    border-bottom: 3px solid $color-black;
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+
+@keyframes bubble-pop {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
